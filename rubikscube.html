@@ -42,82 +42,46 @@ img {
 iframe {
     max-width: 100%;
 }
-    /* VC Established branding */
-.vc-banner {
-    background: rgba(0,0,0,0.85);
-    color: #ffd700;
-    text-align: center;
-    padding: 10px;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
+/* Info Popup */
+        .info-link {
+            cursor: pointer;
+            color: orange;
+            text-align: center;
+            margin-top: 20px;
+        }
+            .comic {
+                width: 90%; /* Full width on smaller screens */
+            }
+        }
+        /* Modal Styles */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto; 
+            background-color: rgb(0,0,0); 
+            background-color: rgba(0,0,0,0.4); 
+            padding-top: 60px;
+        }
 
-/* About link */
-.about-link {
-    display: block;
-    text-align: center;
-    padding: 15px;
-    color: #2457d6;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-/* Popup background */
-.info-popup {
-    display: none;
-    position: fixed;
-    z-index: 99999;
-    inset: 0;
-    background: rgba(0,0,0,0.8);
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-/* Popup box */
-.info-box {
-    background: white;
-    color: #172033;
-    padding: 25px;
-    border-radius: 15px;
-    width: 100%;
-    max-width: 400px;
-    text-align: center;
-    position: relative;
-    box-shadow: 0 10px 40px #0008;
-}
-
-.info-box h2 {
-    color: #d71920;
-}
-
-.info-box p {
-    line-height: 1.6;
-}
-
-.info-close {
-    position: absolute;
-    top: 8px;
-    right: 15px;
-    font-size: 28px;
-    cursor: pointer;
-}
-
-.info-box a {
-    display: inline-block;
-    background: #222;
-    color: white;
-    padding: 10px 20px;
-    border-radius: 8px;
-    text-decoration: none;
-}
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto; 
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%; 
+            max-width: 400px; 
+            text-align: center;
+            border-radius: 10px;
+        }
 </style>
 </head>
 <body>
-    <div class="vc-banner">
-    ✦ VC ESTABLISHED SITE ✦
-    </div>
+    
 <h1>Rubik’s Cube</h1>
 <div id="stats">0.0 s, 0 moves</div>
 <div id="msg">Press Scramble to start.</div>
@@ -348,57 +312,29 @@ hold();requestAnimationFrame(loop);
     });
 
 })();
-</script><!-- Turbozt Information Popup -->
-<div class="info-popup" id="turboztPopup">
-
-    <div class="info-box">
-
-        <span class="info-close"
-              onclick="closeTurboztPopup()">&times;</span>
-
-        <h2>WELCOME TO TURBOZT</h2>
-
-        <p>
-            This website is a self-made initiative by Turbozt,
-            a private company founded by a single individual
-            without external support or funding.
-        </p>
-
-        <p>
-            Our aim is to build a healthy community
-            of the new generation.
-        </p>
-
-        <p>Thank you for visiting Turbozt!</p>
-
-        <a href="info.html">Know More About Us</a>
-
+</script>
+    <!-- Info Link -->
+    <div class="info-link" onclick="document.getElementById('infoModal').style.display='block'">
+        <span style="color:orange;"> *VC established site*</span>
     </div>
-</div>
 
-<!-- About Turbozt link -->
-<a href="info.html" class="about-link">
-    About Turbozt | VC Established
-</a>
-
-<script>
-function closeTurboztPopup() {
-    document.getElementById("turboztPopup").style.display = "none";
-}
-
-// Show popup when page loads
-window.addEventListener("load", function() {
-    setTimeout(function() {
-        document.getElementById("turboztPopup").style.display = "flex";
-    }, 1000);
-});
-
-// Close popup when clicking outside
-document.getElementById("turboztPopup")
-.addEventListener("click", function(e) {
-    if (e.target === this) {
-        closeTurboztPopup();
-    }
-});
-</script></body>
+    <!-- Modal for Info -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="document.getElementById('infoModal').style.display='none'">&times;</span>
+            <p>verified content only.visit website info about VC rules .Thank You!
+            </p>
+        </div>
+    </div>
+    <script>
+    // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            var modal = document.getElementById('infoModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }</script>
+    to know more about this website visit this <a href="info.html">link</a>
+    *initiated @2024*
+</body>
 </html>
