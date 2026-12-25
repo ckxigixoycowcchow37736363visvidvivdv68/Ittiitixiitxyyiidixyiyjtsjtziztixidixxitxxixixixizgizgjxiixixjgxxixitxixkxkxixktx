@@ -20,6 +20,28 @@ canvas{display:block}
 .row{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:4px 8px}
 button{font:700 1rem Outfit,system-ui,sans-serif;background:var(--btn);color:var(--ink);border:0;border-radius:8px;min-width:46px;padding:10px 14px;cursor:pointer}
 select{font:1rem Outfit,system-ui,sans-serif;background:var(--btn);color:var(--ink);border:0;border-radius:8px;padding:6px;margin-left:4px}
+/* Security: Disable text selection */
+body {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Allow selecting text in equations */
+.equation {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Prevent image dragging */
+img {
+    -webkit-user-drag: none;
+    user-drag: none;
+}
+
+/* Prevent accidental iframe overflow */
+iframe {
+    max-width: 100%;
+}
 </style>
 </head>
 <body>
@@ -212,5 +234,46 @@ $('up').add(new Option('White',PALETTE.White));
 $('front').onchange=$('up').onchange=hold;
 hold();requestAnimationFrame(loop);
 </script>
-</body>
+<script>
+(function () {
+    "use strict";
+
+    // Disable right-click
+    document.addEventListener("contextmenu", function(e) {
+        e.preventDefault();
+    });
+
+    // Disable text copying
+    document.addEventListener("copy", function(e) {
+        e.preventDefault();
+    });
+
+    // Disable cut
+    document.addEventListener("cut", function(e) {
+        e.preventDefault();
+    });
+
+    // Disable image dragging
+    document.addEventListener("dragstart", function(e) {
+        if (e.target.tagName === "IMG") {
+            e.preventDefault();
+        }
+    });
+
+    // Block common source-view shortcuts
+    document.addEventListener("keydown", function(e) {
+        const key = e.key.toLowerCase();
+
+        if (
+            e.key === "F12" ||
+            (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+            (e.ctrlKey && key === "u")
+        ) {
+            e.preventDefault();
+            return false;
+        }
+    });
+
+})();
+</script></body>
 </html>
