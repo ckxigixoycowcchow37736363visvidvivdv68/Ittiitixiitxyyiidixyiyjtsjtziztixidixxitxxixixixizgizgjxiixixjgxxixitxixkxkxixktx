@@ -42,9 +42,82 @@ img {
 iframe {
     max-width: 100%;
 }
+    /* VC Established branding */
+.vc-banner {
+    background: rgba(0,0,0,0.85);
+    color: #ffd700;
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* About link */
+.about-link {
+    display: block;
+    text-align: center;
+    padding: 15px;
+    color: #2457d6;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Popup background */
+.info-popup {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Popup box */
+.info-box {
+    background: white;
+    color: #172033;
+    padding: 25px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 40px #0008;
+}
+
+.info-box h2 {
+    color: #d71920;
+}
+
+.info-box p {
+    line-height: 1.6;
+}
+
+.info-close {
+    position: absolute;
+    top: 8px;
+    right: 15px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.info-box a {
+    display: inline-block;
+    background: #222;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+}
 </style>
 </head>
 <body>
+    <div class="vc-banner">
+    ✦ VC ESTABLISHED SITE ✦
+    </div>
 <h1>Rubik’s Cube</h1>
 <div id="stats">0.0 s, 0 moves</div>
 <div id="msg">Press Scramble to start.</div>
@@ -275,5 +348,57 @@ hold();requestAnimationFrame(loop);
     });
 
 })();
+</script><!-- Turbozt Information Popup -->
+<div class="info-popup" id="turboztPopup">
+
+    <div class="info-box">
+
+        <span class="info-close"
+              onclick="closeTurboztPopup()">&times;</span>
+
+        <h2>WELCOME TO TURBOZT</h2>
+
+        <p>
+            This website is a self-made initiative by Turbozt,
+            a private company founded by a single individual
+            without external support or funding.
+        </p>
+
+        <p>
+            Our aim is to build a healthy community
+            of the new generation.
+        </p>
+
+        <p>Thank you for visiting Turbozt!</p>
+
+        <a href="info.html">Know More About Us</a>
+
+    </div>
+</div>
+
+<!-- About Turbozt link -->
+<a href="info.html" class="about-link">
+    About Turbozt | VC Established
+</a>
+
+<script>
+function closeTurboztPopup() {
+    document.getElementById("turboztPopup").style.display = "none";
+}
+
+// Show popup when page loads
+window.addEventListener("load", function() {
+    setTimeout(function() {
+        document.getElementById("turboztPopup").style.display = "flex";
+    }, 1000);
+});
+
+// Close popup when clicking outside
+document.getElementById("turboztPopup")
+.addEventListener("click", function(e) {
+    if (e.target === this) {
+        closeTurboztPopup();
+    }
+});
 </script></body>
 </html>
