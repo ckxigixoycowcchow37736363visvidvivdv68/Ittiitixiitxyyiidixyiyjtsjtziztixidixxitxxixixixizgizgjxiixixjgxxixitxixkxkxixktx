@@ -107,8 +107,9 @@ iframe {
             cursor: pointer;
         }
   </style>
+    
 </head>
-<body>
+<body><meta name="referrer" content="strict-origin-when-cross-origin">
 <header>
   <h1>Rubik's Cube Solving Instructions</h1>
   <p>A step-by-step beginner guide. Follow the explanations, watch the videos and use the photos to learn how to solve the cube.</p>
@@ -390,5 +391,52 @@ iframe {
     <div style="text-align:center; margin-top: 20px;">
         To know more about the website click this <a href="info.html">link</a>
     </div>
+
+    <script>
+(function () {
+  "use strict";
+  ["contextmenu", "copy", "cut"].forEach(function (type) {
+    document.addEventListener(type, function (e) { e.preventDefault(); });
+  });
+  document.addEventListener("dragstart", function (e) {
+    if (e.target.tagName === "IMG") e.preventDefault();
+  });
+  document.addEventListener("keydown", function (e) {
+    var key = e.key.toLowerCase();
+    if (e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && key === "u")) {
+      e.preventDefault();
+    }
+  });
+})();
+</script>
+
+<style>
+.youtube-player img{width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0}
+.yt-link{display:block;margin-top:6px;color:#2457d6;font-weight:600}
+</style>
+
+<script>
+document.querySelectorAll(".youtube-player").forEach(function (player) {
+  var id = player.querySelector("iframe").src.split("/embed/")[1].split("?")[0];
+  var url = "https://www.youtube.com/watch?v=" + id;
+
+  // Opened from phone or PC storage: show a tappable picture instead
+  if (!location.protocol.startsWith("http")) {
+    player.innerHTML = '<a href="' + url + '"><img src="https://i.ytimg.com/vi/' +
+      id + '/hqdefault.jpg" alt="Watch on YouTube"></a>';
+  }
+
+  var box = document.createElement("div");
+  var link = document.createElement("a");
+  link.className = "yt-link";
+  link.href = url;
+  link.textContent = "▶ Watch on YouTube";
+  player.before(box);
+  box.append(player, link);
+});
+</script>
 </body>
 </html>
+
