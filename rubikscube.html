@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D Rubik’s Cube</title>
+<meta name="claude:search" content="A 3D Rubik’s Cube puzzle game. Swipe stickers to turn layers, drag the background to look around, or use move buttons. It has scramble, undo, reset, a timer and a move counter.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#dfe5ee;--ink:#17233a;--btn:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17233a;--ink:#eef2f8;--btn:#293a5c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17233a;--ink:#eef2f8;--btn:#293a5c;color-scheme:dark}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:Outfit,system-ui,sans-serif;text-align:center}
+h1{font-size:1.3rem;margin:10px 0 0}
+#stats{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums}
+#msg{min-height:1.4em}
+#view{flex:1;min-height:240px;touch-action:none;overflow:hidden}
+canvas{display:block}
+.row{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:4px 8px}
+button{font:700 1rem Outfit,system-ui,sans-serif;background:var(--btn);color:var(--ink);border:0;border-radius:8px;min-width:46px;padding:10px 14px;cursor:pointer}
+select{font:1rem Outfit,system-ui,sans-serif;background:var(--btn);color:var(--ink);border:0;border-radius:8px;padding:6px;margin-left:4px}
+</style>
+</head>
+<body>
+<h1>Rubik’s Cube</h1>
+<div id="stats">0.0 s, 0 moves</div>
+<div id="msg">Press Scramble to start.</div>
+<div id="view"></div>
+<div class="row"><label>Front<select id="front"></select></label><label>Up<select id="up"></select></label><span id="right"></span></div>
+<div class="row" id="moves"></div>
+<small>A letter turns that face clockwise. A letter with ’ (also written i, as in Ri) turns it anticlockwise.</small>
+<details><summary>Choose face colours</summary><div class="row" id="picker"></div><small>Changing a colour resets the cube. A colour already in use swaps places.</small></details>
+<div class="row"><button id="scramble">Scramble</button><button id="undo">Undo</button><button id="reset">Reset</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id), view=$('view');
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(40,1,.1,100);
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));view.appendChild(ren.domElement);
+// faces: +x, -x, +y, -y, +z, -z
+const COLORS=[0xd62839,0xff7a00,0xffffff,0xffd500,0x00a65a,0x0057d9];
+const PALETTE={Red:0xd62839,Orange:0xff7a00,White:0xffffff,Yellow:0xffd500,Green:0x00a65a,Blue:0x0057d9};
+try{
+  const saved=JSON.parse(localStorage.getItem('cubeColors'));
+  if(Array.isArray(saved)&&new Set(saved).size===6&&saved.every(c=>Object.values(PALETTE).includes(c)))COLORS.splice(0,6,...saved);
+}catch(e){}
+let cubies=[],stickers=[],queue=[],turn=null,history=[],moves=0,time=0,running=false,scrambled=false;
+function build(){
+  cubies.forEach(c=>scene.remove(c));cubies=[];stickers=[];queue=[];turn=null;history=[];
+  moves=time=0;running=scrambled=false;
+  for(let x=-1;x<2;x++)for(let y=-1;y<2;y++)for(let z=-1;z<2;z++){
+    const c=new THREE.Mesh(new THREE.BoxGeometry(.97,.97,.97),new THREE.MeshBasicMaterial({color:0x101014}));
+    c.position.set(x,y,z);
+    [x===1,x===-1,y===1,y===-1,z===1,z===-1].forEach((outer,f)=>{
+      if(!outer)return;
+      const s=new THREE.Mesh(new THREE.PlaneGeometry(.84,.84),new THREE.MeshBasicMaterial({color:COLORS[f]}));
+      const n=new THREE.Vector3().setComponent(f>>1,f%2?-1:1);
+      s.position.copy(n).multiplyScalar(.49);
+      s.lookAt(n);s.userData={color:f,normal:new THREE.Vector3(0,0,1)};
+      c.add(s);stickers.push(s);
+    });
+    scene.add(c);cubies.push(c);
+  }
+}
+// move: axis, layer, direction (quarter turn)
+function push(axis,layer,dir,kind){queue.push({axis,layer,dir,kind});}
+function startTurn(m){
+  const pivot=new THREE.Group();scene.add(pivot);
+  cubies.filter(c=>Math.round(c.position[m.axis])===m.layer).forEach(c=>pivot.attach(c));
+  turn={...m,pivot,p:0};
+}
+function endTurn(){
+  const {pivot,axis,layer,dir,kind}=turn;
+  pivot.rotation[axis]=dir*Math.PI/2;pivot.updateMatrixWorld();
+  [...pivot.children].forEach(c=>{scene.attach(c);c.position.round();});
+  scene.remove(pivot);turn=null;
+  if(kind==='user'){history.push({axis,layer,dir});moves++;if(scrambled)running=true;}
+  if(kind==='undo')moves++;
+  if(kind!=='scramble'&&scrambled&&solved()){running=scrambled=false;$('msg').textContent=`Solved in ${time.toFixed(1)} s with ${moves} moves!`;}
+}
+function solved(){
+  scene.updateMatrixWorld();const seen={};
+  return stickers.every(s=>{
+    const n=s.userData.normal.clone().transformDirection(s.matrixWorld);
+    const key=`${Math.round(n.x)},${Math.round(n.y)},${Math.round(n.z)}`;
+    return (seen[key]??=s.userData.color)===s.userData.color;
+  });
+}
+const NAMES={U:['y',1,-1],D:['y',-1,1],L:['x',-1,1],R:['x',1,-1],F:['z',1,-1],B:['z',-1,1]};
+const busy=()=>queue.some(m=>m.kind==='scramble')||turn?.kind==='scramble';
+function move(name){
+  if(busy())return;
+  const {f,u,r}=frame();
+  const v={U:u,D:u.clone().negate(),R:r,L:r.clone().negate(),F:f,B:f.clone().negate()}[name[0]];
+  const a=['x','y','z'].find(k=>Math.abs(v[k])>.5), s=Math.sign(v[a]);
+  push(a,s,name[1]?s:-s,'user');
+}
+function faceDir(hex){
+  return cubies.find(c=>Math.abs(c.position.lengthSq()-1)<.1&&c.children[0].material.color.getHex()===hex).position.clone().round();
+}
+function frame(){
+  const f=faceDir(+$('front').value), u=faceDir(+$('up').value);
+  return {f,u,r:u.clone().cross(f)};
+}
+for(const suffix of ['','’'])for(const n in NAMES){
+  const b=document.createElement('button');b.textContent=n+suffix;b.onclick=()=>move(n+suffix);$('moves').appendChild(b);
+}
+$('scramble').onclick=()=>{
+  build();scrambled=true;let last='';
+  for(let i=0;i<22;i++){
+    let a;do a='xyz'[Math.random()*3|0];while(a===last);last=a;
+    push(a,Math.random()<.5?-1:1,Math.random()<.5?-1:1,'scramble');
+  }
+  $('msg').textContent='The timer starts on your first move.';
+};
+$('undo').onclick=()=>{if(!turn&&!queue.length&&history.length){const m=history.pop();push(m.axis,m.layer,-m.dir,'undo');}};
+$('reset').onclick=()=>{build();$('msg').textContent='Press Scramble to start.';};
+addEventListener('keydown',e=>{
+  const k=e.key.toUpperCase();
+  if(NAMES[k]&&!e.ctrlKey&&!e.metaKey)move(e.shiftKey?k+'’':k);
+});
+// camera and swipes
+const orbit=new THREE.Quaternion().setFromEuler(new THREE.Euler(-.52,.7,0,'YXZ'));
+const spin=(x,y,z,a)=>orbit.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(x,y,z),a)).normalize();
+let drag=null;
+const ray=new THREE.Raycaster();
+function aim(){
+  const dist=Math.max(9.5,9.5/cam.aspect);
+  cam.position.set(0,0,dist).applyQuaternion(orbit);cam.quaternion.copy(orbit);cam.updateMatrixWorld();
+}
+const screen=v=>{const p=v.clone().project(cam);return new THREE.Vector2(p.x*view.clientWidth/2,-p.y*view.clientHeight/2);};
+view.onpointerdown=e=>{
+  view.setPointerCapture(e.pointerId);
+  const r=view.getBoundingClientRect();
+  ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);
+  const hit=ray.intersectObjects(cubies,true)[0];
+  drag={x:e.clientX,y:e.clientY};
+  if(hit){
+    drag.cubie=hit.object.userData.normal?hit.object.parent:hit.object;
+    drag.point=hit.point;
+    drag.n=hit.face.normal.clone().transformDirection(hit.object.matrixWorld).round();
+  }
+};
+view.onpointermove=e=>{
+  if(!drag)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.cubie){
+    spin(0,1,0,-dx*.008);spin(1,0,0,-dy*.008);
+    drag.x=e.clientX;drag.y=e.clientY;return;
+  }
+  if(Math.hypot(dx,dy)<14||turn||queue.length)return;
+  const swipe=new THREE.Vector2(dx,dy);let best=null,score=0;
+  for(let i=0;i<3;i++){
+    const t=new THREE.Vector3().setComponent(i,1);
+    if(Math.abs(t.dot(drag.n))>.5)continue;
+    const d=screen(drag.point.clone().add(t)).sub(screen(drag.point)).normalize().dot(swipe);
+    if(Math.abs(d)>Math.abs(score)){score=d;best=t;}
+  }
+  const axisVec=drag.n.clone().cross(best);
+  const axis=['x','y','z'].find(a=>Math.abs(axisVec[a])>.5);
+  push(axis,Math.round(drag.cubie.position[axis]),Math.sign(axisVec[axis]*score),'user');
+  drag=null;
+};
+view.onpointerup=view.onpointercancel=()=>drag=null;
+new ResizeObserver(()=>{
+  const w=view.clientWidth,h=view.clientHeight;
+  ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();
+}).observe(view);
+let prev=performance.now();
+function loop(now){
+  const dt=Math.min(.05,(now-prev)/1000);prev=now;
+  if(running)time+=dt;
+  if(!turn&&queue.length)startTurn(queue.shift());
+  if(turn){
+    turn.p+=dt/(turn.kind==='scramble'?.07:.18);
+    turn.pivot.rotation[turn.axis]=turn.dir*Math.PI/2*Math.min(1,turn.p);
+    if(turn.p>=1)endTurn();
+  }
+  $('stats').textContent=`${time.toFixed(1)} s, ${moves} moves`;
+  aim();ren.render(scene,cam);requestAnimationFrame(loop);
+}
+const selects=[];
+for(const [label,f] of [['Front',4],['Back',5],['Up',2],['Down',3],['Left',1],['Right',0]]){
+  const l=document.createElement('label'),s=document.createElement('select');
+  for(const [name,hex] of Object.entries(PALETTE))s.add(new Option(name,hex));
+  s.value=COLORS[f];selects[f]=s;l.append(label,s);$('picker').appendChild(l);
+  s.onchange=()=>{
+    const c=Number(s.value),other=COLORS.indexOf(c);
+    COLORS[other]=COLORS[f];COLORS[f]=c;
+    selects.forEach((x,i)=>x.value=COLORS[i]);
+    try{localStorage.setItem('cubeColors',JSON.stringify(COLORS));}catch(e){}
+    build();hold();$('msg').textContent='Colours updated. Press Scramble to start.';
+  };
+}
+const nameOf=hex=>Object.keys(PALETTE).find(k=>PALETTE[k]===hex);
+function hold(){
+  const f=faceDir(+$('front').value), up=$('up'), wanted=+up.value;
+  const side=Object.values(PALETTE).filter(c=>Math.abs(faceDir(c).dot(f))<.5);
+  up.length=0;side.forEach(c=>up.add(new Option(nameOf(c),c)));
+  up.value=side.includes(wanted)?wanted:side[0];
+  const {u,r}=frame();
+  const right=COLORS.find(c=>faceDir(c).equals(r));
+  $('right').textContent='Right: '+nameOf(right);
+  orbit.setFromRotationMatrix(new THREE.Matrix4().makeBasis(r,u,f))
+    .multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-.52,.6,0,'YXZ')));
+}
+build();
+for(const [name,hex] of Object.entries(PALETTE))$('front').add(new Option(name,hex));
+$('front').value=PALETTE.Green;
+$('up').add(new Option('White',PALETTE.White));
+$('front').onchange=$('up').onchange=hold;
+hold();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
