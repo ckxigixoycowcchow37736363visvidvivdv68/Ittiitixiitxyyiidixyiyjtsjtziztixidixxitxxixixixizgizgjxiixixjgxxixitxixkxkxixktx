@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<title>Rubik's Cube Solving Instructions</title>
+<style>
+:root{--ink:#172033;--muted:#5f6b7d;--line:#e2e7ef;--paper:#fff;--bg:#f4f6fa;--blue:#2457d6;--soft:#edf2ff;--green:#16845b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:42px 18px 34px;text-align:center}
+header h1{font-size:clamp(2rem,6vw,3rem);line-height:1.15;margin:0 0 12px}
+header p{max-width:760px;margin:auto;color:var(--muted)}
+main{width:min(900px,100% - 28px);margin:26px auto 60px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,28px);margin:18px 0;box-shadow:0 5px 18px #17203308}
+h2{font-size:1.35rem;line-height:1.3;margin:0 0 12px}
+h3{font-size:1rem;margin:20px 0 8px}
+p{margin:9px 0}
+.muted{color:var(--muted)}
+.note{background:var(--soft);border-left:4px solid var(--blue);border-radius:8px;padding:12px 15px;margin:16px 0}
+.step-title{display:flex;align-items:center;gap:10px}
+.number{display:inline-grid;place-items:center;flex:0 0 34px;height:34px;background:var(--blue);color:#fff;border-radius:50%;font-weight:800}
+.equation{display:block;padding:14px 16px;margin:12px 0;background:#172033;color:#fff;border-radius:10px;font:600 1.05rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.media-area{border:1.5px dashed #aebbd0;border-radius:12px;padding:16px;margin-top:18px;background:#fbfcff}
+.media-area h3{margin:0 0 5px}
+.media-area p{font-size:.9rem;color:var(--muted);margin:0 0 12px}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:12px}
+.media-grid iframe,.media-grid video{width:100%;aspect-ratio:16/9;border:0;border-radius:9px;background:#101828}
+.media-grid img{width:100%;max-height:340px;object-fit:contain;border-radius:9px;background:#f0f2f5}
+.media-grid figure{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px;min-width:0}
+.media-grid figcaption{font-size:.85rem;color:var(--muted);padding:5px 2px;overflow-wrap:anywhere}
+.media-links{display:grid;gap:8px}
+.media-links a{color:var(--blue);overflow-wrap:anywhere}
+footer{text-align:center;color:var(--muted);padding:12px 20px 35px;font-size:.9rem}
+ul{padding-left:22px}
+@media(max-width:520px){header{padding:32px 16px 26px}main{width:calc(100% - 20px);margin-top:14px}section{padding:17px;margin:12px 0}.equation{font-size:1rem}}
+/* Security: Disable text selection */
+body {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Allow selecting text in equations */
+.equation {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Prevent image dragging */
+img {
+    -webkit-user-drag: none;
+    user-drag: none;
+}
+
+/* Prevent accidental iframe overflow */
+iframe {
+    max-width: 100%;
+}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Rubik's Cube Solving Instructions</h1>
+  <p>A step-by-step beginner guide. Follow the explanations, watch the videos and use the photos to learn how to solve the cube.</p>
+</header>
+
+<main>
+<section>
+  <h2>Basic information about the Rubik's Cube</h2>
+  <p>There are six colours on a standard Rubik's Cube. Each centre piece stays fixed in its position relative to the other centre pieces. Whenever you turn any side of the cube, the centre pieces do not move like the other pieces.</p>
+  
+  <!-- Add your introduction video link below. Example: https://www.youtube.com/embed/VIDEO_ID -->
+  <div class="media-grid">
+    <div class="image-container">
+    <h2>How to Hold the Rubik's Cube</h2>
+    <img src="holding cube.jpg"
+         alt="Correct way to hold a Rubik's Cube"
+         style="width:100%; max-width:500px; height:auto; border-radius:12px;">
+</div>
+</div>
+    </div>
+  <div class="note">I can teach you in two ways: <strong>algorithm Way</strong> or <strong>Story Way</strong>. You can choose either way. We are going to complete the Rubik's Cube in seven steps.</div>
+</section>
+
+<section>
+  
+  <p>Hold the Rubik's Cube only with your fingers. Do not use the palm of your hand. Always remember the front, back, right, left, up and down sides of the cube. These directions are determined by how you hold the cube.</p>
+  <p>When applying algorithm, we shorten each side to its first letter:</p>
+  <ul>
+    <li>Front = <strong>F</strong></li><li>Back = <strong>B</strong></li>
+    <li>Right = <strong>R</strong></li><li>Left = <strong>L</strong></li>
+    <li>Up = <strong>U</strong></li><li>Down = <strong>D</strong></li>
+  </ul>
+  <p>There are other moves, such as <strong>M</strong> for a middle-layer turn, but we will not use that right now.</p>
+  <p><strong>Please watch the video.</strong></p>
+  
+  <div class="media-grid">
+    <div class="youtube-player">
+    <iframe
+        src="https://www.youtube.com/embed/GePrEuTaxHU"
+        title="YouTube video player"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+</div>  </div>
+</section>
+
+<section>
+  <h2>Let's start solving the Rubik's Cube</h2>
+  <div class="step-title"><span class="number">1</span><h2>Make a white plus (+)</h2></div>
+  <p>Make a plus symbol with any colour. For training, we use the default white colour to make the plus.</p>
+  <p>After making the white plus symbol, we need to align the side colours of the plus with the matching centre colours.</p>
+  <p><strong>Please watch the video.</strong></p>
+   <div class="media-area">
+    
+    <div class="media-grid">
+       <div class="youtube-player">
+    <iframe
+        src="https://www.youtube.com/embed/X19aEH_1S80"
+        title="YouTube video player"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+</div>   <figure><img src="" alt="Step 1 image 1"><figcaption>Step 1 image 1</figcaption></figure>
+      <figure><img src="" alt="Step 1 image 2"><figcaption>Step 1 image 2</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="step-title"><span class="number">2</span><h2>Fix the white corners</h2></div>
+  <p>Fix the corners of the white section.</p>
+  <p>Use this equation:</p>
+  <code class="equation">Ri Di R D</code>
+  <p>Adding <strong>i</strong> means turn that side anticlockwise.</p>
+  <p><strong>Watch the video.</strong></p>
+  <!-- STEP 2: Replace the iframe src and image src values below. -->
+  <div class="media-area">
+    <h3>Step 2 — Video and images</h3>
+    <div class="media-grid">
+             <div class="youtube-player">
+    <iframe
+        src="https://www.youtube.com/embed/DGLIN39H__s"
+        title="YouTube video player"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+</div>
+      
+      
+         <figure><img src="" alt="Step 2 image 1"><figcaption>Step 2 image 1</figcaption></figure>
+      <figure><img src="" alt="Step 2 image 2"><figcaption>Step 2 image 2</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="step-title"><span class="number">3</span><h2>Solve the middle layer</h2></div>
+  <p>Turn the Rubik's Cube upside down to complete the middle-layer segments. Please watch the video.</p>
+  <p>In the top layer, find the edge piece that belongs in the middle section. Align the piece so its front-facing colour matches the same-coloured centre. Look at the other colour on that piece to determine which side it needs to go to.</p>
+  <h3>If the piece needs to go to the right side</h3>
+  <code class="equation">U R Ui Ri Ui Fi U F</code>
+  <h3>If the piece needs to go to the left side</h3>
+  <code class="equation">Ui Li U L U F Ui Fi</code>
+  <p><strong>For the Story Way, watch this video.</strong></p>
+    <div class="media-area">
+   
+    <div class="media-grid">
+                   <div class="youtube-player">
+    <iframe
+        src="https://www.youtube.com/embed/kB2qcI04Prc"
+        title="YouTube video player"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+</div>
+      
+      
+      
+      <figure><img src="" alt="Step 3 image 1"><figcaption>Step 3 image 1</figcaption></figure>
+      <figure><img src="" alt="Step 3 image 2"><figcaption>Step 3 image 2</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="step-title"><span class="number">4</span><h2>Make the top face completely yellow</h2></div>
+  <p>When we complete Step 3, the top face will be yellow. You may see a pattern like an L-shape or a straight line. Please watch the video to learn how to hold the cube and apply this equation.</p>
+  <code class="equation">F U R Ui Ri Fi</code>
+  <p>After making the yellow plus (+) symbol, apply this equation:</p>
+  <code class="equation">R U Ri U R U U Ri</code>
+  <p>You will complete the yellow section.</p>
+    <div class="media-area">
+    <div class="media-grid">
+                         <div class="youtube-player">
+    <iframe
+        src="https://www.youtube.com/embed/XeYakKc8Ces"
+        title="YouTube video player"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+</div>
+       <figure><img src="" alt="Yellow L pattern"><figcaption>Yellow L pattern</figcaption></figure>
+      <figure><img src="" alt="Yellow line pattern"><figcaption>Yellow line pattern</figcaption></figure>
+      <figure><img src="" alt="Completed yellow face"><figcaption>Completed yellow face</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="step-title"><span class="number">5</span><h2>Locking equation (if needed)</h2></div>
+  <p>If needed, do the locking equation. I will show you how in the video.</p>
+  <p>Or learn this equation:</p>
+  <code class="equation">Ri F Ri 2B R Fi Ri 2B 2R</code>
+  <div class="media-area">
+     <div class="media-grid">
+                                <div class="youtube-player">
+    <iframe
+        src="https://www.youtube.com/embed/q-VOjfqZvaA"
+        title="YouTube video player"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+</div>
+       
+      
+          <figure><img src="" alt="Step 5 image 1"><figcaption>Step 5 image 1</figcaption></figure>
+      <figure><img src="" alt="Step 5 image 2"><figcaption>Step 5 image 2</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="step-title"><span class="number">6</span><h2>Flashback</h2></div>
+  <p>Apply the sequence that matches the cube pattern shown in the demonstration.</p>
+  <code class="equation">2F Ui Ri L 2F Li R Ui 2F</code>
+  <p>Alternative equation:</p>
+  <code class="equation">2F U Ri L 2F Li R U 2F</code>
+  <div class="media-area">
+   <div class="media-grid">
+     
+                                    <div class="youtube-player">
+    <iframe
+        src="https://www.youtube.com/embed/kRHY_j3nm-Q"
+        title="YouTube video player"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+</div>
+     
+  <figure><img src="" alt="Step 6 image 1"><figcaption>Step 6 image 1</figcaption></figure>
+      <figure><img src="" alt="Step 6 image 2"><figcaption>Step 6 image 2</figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Rubik's Cube Solving Instructions</footer>
+<script>
+(function () {
+    "use strict";
+
+    // Disable right-click
+    document.addEventListener("contextmenu", function(e) {
+        e.preventDefault();
+    });
+
+    // Disable text copying
+    document.addEventListener("copy", function(e) {
+        e.preventDefault();
+    });
+
+    // Disable cut
+    document.addEventListener("cut", function(e) {
+        e.preventDefault();
+    });
+
+    // Disable image dragging
+    document.addEventListener("dragstart", function(e) {
+        if (e.target.tagName === "IMG") {
+            e.preventDefault();
+        }
+    });
+
+    // Block common source-view shortcuts
+    document.addEventListener("keydown", function(e) {
+        const key = e.key.toLowerCase();
+
+        if (
+            e.key === "F12" ||
+            (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+            (e.ctrlKey && key === "u")
+        ) {
+            e.preventDefault();
+            return false;
+        }
+    });
+
+})();
+</script>
+</body>
+</html>
