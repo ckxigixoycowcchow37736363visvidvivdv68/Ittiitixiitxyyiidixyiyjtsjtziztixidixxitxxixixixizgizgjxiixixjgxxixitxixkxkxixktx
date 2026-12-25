@@ -42,42 +42,55 @@ img {
 iframe {
     max-width: 100%;
 }
-/* Info Popup */
-        .info-link {
-            cursor: pointer;
+    .published {
+            margin-top: 30px;
             color: orange;
-            text-align: center;
-            margin-top: 20px;
+            cursor: pointer;
         }
-            .comic {
-                width: 90%; /* Full width on smaller screens */
-            }
+
+        footer {
+            margin-top: 30px;
+            color: #fff;
+            text-shadow: 1px 1px 6px #000;
         }
+
         /* Modal Styles */
         .modal {
-            display: none; 
-            position: fixed; 
-            z-index: 1000; 
+            display: none;
+            position: fixed;
+            z-index: 1000;
             left: 0;
             top: 0;
             width: 100%;
             height: 100%;
-            overflow: auto; 
-            background-color: rgb(0,0,0); 
-            background-color: rgba(0,0,0,0.4); 
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.7);
             padding-top: 60px;
         }
 
         .modal-content {
-            background-color: #fefefe;
-            margin: 5% auto; 
+            background-color: white;
+            margin: 5% auto;
             padding: 20px;
             border: 1px solid #888;
-            width: 80%; 
-            max-width: 400px; 
-            text-align: center;
+            width: 80%;
             border-radius: 10px;
         }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    
 </style>
 </head>
 <body>
@@ -313,28 +326,48 @@ hold();requestAnimationFrame(loop);
 
 })();
 </script>
-    <!-- Info Link -->
-    <div class="info-link" onclick="document.getElementById('infoModal').style.display='block'">
-        <span style="color:orange;"> *VC established site*</span>
+    <!-- Published Section -->
+        <div class="published" id="publishedText">*VC Established Site*</div>
     </div>
 
-    <!-- Modal for Info -->
-    <div id="infoModal" class="modal">
+    <footer>
+        <center><p>TURBOZT</p> <br> <p>2024</p></center>
+    </footer>
+
+    <!-- Modal for Published Information -->
+    <div id="myModal" class="modal">
         <div class="modal-content">
-            <span class="close" onclick="document.getElementById('infoModal').style.display='none'">&times;</span>
-            <p>verified content only.visit website info about VC rules .Thank You!
-            </p>
+            <span class="close">&times;</span>
+            <p>Verified content only. For more about VC, visit the website info below. Thank you!</p>
         </div>
     </div>
-    <script>
-    // Close modal when clicking outside of it
+<script>
+    // Modal functionality
+        var modal = document.getElementById("myModal");
+        var publishedText = document.getElementById("publishedText");
+        var span = document.getElementsByClassName("close")[0];
+
+        // Open the modal when the user clicks the "Published" text
+        publishedText.onclick = function() {
+            modal.style.display = "block";
+        }
+
+        // Close the modal when the user clicks on <span> (x)
+        span.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // Close the modal when the user clicks anywhere outside of the modal
         window.onclick = function(event) {
-            var modal = document.getElementById('infoModal');
             if (event.target == modal) {
                 modal.style.display = "none";
             }
-        }</script>
-    to know more about this website visit this <a href="info.html">link</a>
-    *initiated @2024*
+        }
+    </script>
+
+    <!-- Info Link -->
+    <div style="text-align:center; margin-top: 20px;">
+        To know more about the website click this <a href="info.html">link</a>
+    </div>
 </body>
 </html>
