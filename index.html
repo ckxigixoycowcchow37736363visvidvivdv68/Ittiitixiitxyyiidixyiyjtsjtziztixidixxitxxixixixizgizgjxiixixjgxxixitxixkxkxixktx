@@ -1,172 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-            <meta property="og:title" content="Turbozt - Stories, Books, and apps" />
-    <meta property="og:description" content="Explore captivating stories, books, and apps at Turbozt." />
-    <meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEifLCFKQA9lbY6F6KP6VkhqLxC0_isPaEYTudYXBfYlCPzn8zAWr2sqMoRpg2uNlbfqLSkNtNrPOVojqpHHmtFbKEqqYgLpcjDfwUrrpTyebkFvdsdJQPuidB-bUhlMGU8GdKdjmeRBE5psPPrQTv8Q-yYA0wbGQc0dKq8Okf36HzNM4RE/s1600/Picsart_24-10-13_23-25-23-851.jpg" />
-    <meta property="og:url" content="turbozt.in" />
-    <meta property="og:type" content="website" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-  
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Turbozt</title>
-    <style>
-        body {
-    margin: 0;
-    font-family: Arial, sans-serif;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turbozt</title>
+<meta property="og:title" content="Turbozt - Stories, Books, and apps">
+<meta property="og:description" content="Explore captivating stories, books, and apps at Turbozt.">
+<meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEifLCFKQA9lbY6F6KP6VkhqLxC0_isPaEYTudYXBfYlCPzn8zAWr2sqMoRpg2uNlbfqLSkNtNrPOVojqpHHmtFbKEqqYgLpcjDfwUrrpTyebkFvdsdJQPuidB-bUhlMGU8GdKdjmeRBE5psPPrQTv8Q-yYA0wbGQc0dKq8Okf36HzNM4RE/s1600/Picsart_24-10-13_23-25-23-851.jpg">
+<meta property="og:url" content="https://turbozt.in">
+<meta property="og:type" content="website">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--sun:#ffb900;--ink:#161a3a;--paper:#fffdf6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Bricolage Grotesque",Arial,sans-serif;line-height:1.55;
+  background:var(--sun) url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjYQv5ZVhwnJgGF-fsOTQrhPodP5EybKDmIMvjy17h7QCXxIukSM_O5B1pROP6udzT5J12o7u1jynQ5oVSl303xUErOuzw1va5GAuIsLz0hDoQrilrmMGEhxwRKg5LtVPxcEdAqiXQo2V2tYDzc4cSHl0WlGDiC5EE5m3CsBsXU7yyRjpU/s1600/1000290948.gif") center/cover fixed no-repeat}
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:10px 0;font-weight:800}
+.ticker span{display:inline-block;padding-left:100%;animation:run 16s linear infinite}
+.ticker small{font-weight:500;margin-left:24px;color:var(--sun)}
+.ticker:hover span{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-100%)}}
+.wrap{width:min(960px,100% - 32px);margin:auto}
+header{text-align:center;padding:28px 0}
+.logo{width:220px;max-width:65%;height:auto}
 
-    background:
-        linear-gradient(rgba(0,0,0,0.12), rgba(0,0,0,0.12)),
-        url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjYQv5ZVhwnJgGF-fsOTQrhPodP5EybKDmIMvjy17h7QCXxIukSM_O5B1pROP6udzT5J12o7u1jynQ5oVSl303xUErOuzw1va5GAuIsLz0hDoQrilrmMGEhxwRKg5LtVPxcEdAqiXQo2V2tYDzc4cSHl0WlGDiC5EE5m3CsBsXU7yyRjpU/s1600/1000290948.gif");
+/* Sections as books on a shelf */
+.shelf{display:flex;align-items:flex-end;justify-content:center;gap:10px;border-bottom:16px solid var(--ink);padding:0 16px}
+.book{flex:1;max-width:150px;height:300px;display:flex;align-items:center;justify-content:center;
+  writing-mode:vertical-rl;text-decoration:none;font-size:2rem;font-weight:800;
+  background:var(--c);color:var(--t,#fff);border:3px solid var(--ink);border-bottom:0;border-radius:10px 10px 0 0;
+  box-shadow:inset 0 22px 0 -14px var(--paper),inset 0 -34px 0 -24px var(--paper);transition:transform .2s}
+.book:hover,.book:focus-visible{transform:translateY(-16px)}
+a:focus-visible,button:focus-visible{outline:4px solid var(--paper);outline-offset:3px}
 
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
-    background-color: #ffb900;
+.card{position:relative;background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:24px 56px 24px 24px;margin:40px auto}
+.card h2{margin:0 0 8px;font-size:1.4rem}
+.card p{margin:0;max-width:70ch}
+.close{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:var(--ink);color:#fff;font-size:24px;cursor:pointer}
+footer{background:var(--paper);border-radius:16px 16px 0 0;text-align:center;padding:18px}
+footer p{margin:4px}
+footer a{color:var(--ink);font-weight:800}
+
+@media(max-width:640px){
+  .shelf{flex-direction:column;align-items:center;gap:0;border-bottom-width:12px;padding:0}
+  .book{flex:none;writing-mode:horizontal-tb;width:100%;max-width:none;height:68px;font-size:1.4rem;border:3px solid var(--ink);border-radius:8px;
+    box-shadow:inset 28px 0 0 -18px var(--paper),inset -28px 0 0 -18px var(--paper)}
+  .book:nth-child(even){width:92%}
+  .book:hover,.book:focus-visible{transform:translateX(8px)}
 }
-
-/* Keep content above the background */
-header, .tabs, .marquee, .modal {
-    position: relative;
-    z-index: 1;
+@media(prefers-reduced-motion:reduce){
+  .ticker{white-space:normal;text-align:center}
+  .ticker span{animation:none;padding:0 16px}
+  .book{transition:none}
 }
-
-        img.logo {
-            width: 200px;
-            height: auto;
-            max-width: 100%;
-        }
-
-        /* Marquee Styles */
-        .marquee {
-            font-size: 24px;
-            font-weight: bold;
-            color: #fff;
-            background-color: rgba(0, 0, 0, 0.7);
-            padding: 10px;
-            white-space: nowrap;
-            overflow: hidden;
-            box-sizing: border-box;
-            position: relative;
-            z-index: 1;
-        }
-
-        .marquee span {
-            display: inline-block;
-            animation: marquee 10s linear infinite;
-        }
-
-        @keyframes marquee {
-            0% { transform: translateX(100vw); }
-            100% { transform: translateX(-100vw); }
-        }
-
-        /* Tab Styles */
-        .tabs {
-            display: flex;
-            justify-content: space-evenly;
-            margin: 50px 0;
-            flex-wrap: wrap;
-            position: relative;
-            z-index: 1;
-        }
-
-        .tab {
-            background-color: #333;
-            color: white;
-            padding: 20px 50px;
-            font-size: 20px;
-            cursor: pointer;
-            border-radius: 10px;
-            transition: background-color 0.3s ease;
-            width: 30%;
-            text-align: center;
-            box-sizing: border-box;
-        }
-
-        .tab:hover {
-            background-color: #555;
-        }
-
-        @media screen and (max-width: 768px) {
-            .tab {
-                width: 80%;
-                margin-bottom: 20px;
-            }
-        }
-
-        @media screen and (max-width: 600px) {
-            .tab {
-                font-size: 18px;
-                padding: 15px 30px;
-            }
-
-            .marquee {
-                font-size: 20px;
-            }
-        }
-    </style>
-        </head>
-
-            
+</style>
+</head>
 <body>
-    <header>
-        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhlu4r2Ua58Qhb181SfP4dLOpJ9g1f0fZC8IToLvztRxlDho42M87nf4c35MeN6rw95Qhzzxf1coAcvufG-Y-XXe-Wsryqxp5WIGhsdHbRIROHz3nooOaunlyvVX5LD29JoCjF-jPMNjMyqtZGAziK-RjwtfUY-tqj9MrUSyuYVxRGf1IQ/s1600/1000175651.png" alt="Turbozt Logo" class="logo">
-    </header>
+<div class="ticker">
+  <span>Turbozt Web : Today's message : "start your idea Now!" <small>*VC established site*</small></span>
+</div>
 
-    <div class="marquee">
-        <span>Turbozt Web : Today's message : "start your idea Now!"  <p style="font-size:5px;">*VC established site*</p> </span>
-    </div>
+<div class="wrap">
+  <header>
+    <img class="logo" alt="Turbozt Logo" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhlu4r2Ua58Qhb181SfP4dLOpJ9g1f0fZC8IToLvztRxlDho42M87nf4c35MeN6rw95Qhzzxf1coAcvufG-Y-XXe-Wsryqxp5WIGhsdHbRIROHz3nooOaunlyvVX5LD29JoCjF-jPMNjMyqtZGAziK-RjwtfUY-tqj9MrUSyuYVxRGf1IQ/s1600/1000175651.png">
+  </header>
 
-    <div class="tabs">
-        <div class="tab" onclick="window.location.href='apps.html'">Apps</div>
-        <div class="tab" onclick="window.location.href='education.html'">Education</div>
-    <div class="tab" onclick="window.location.href='entertainment.html'">Games</div>
-          <div class="tab" onclick="window.location.href='story.html'">Story</div>
-     <div class="tab" onclick="window.location.href='students.html'">Tools</div>
-       
-    </div>
+  <nav class="shelf" aria-label="Sections">
+    <a class="book" style="--c:#d62f45" href="apps.html">Apps</a>
+    <a class="book" style="--c:#2547c9" href="education.html">Education</a>
+    <a class="book" style="--c:#0c7a5b" href="entertainment.html">Games</a>
+    <a class="book" style="--c:#6b2fa8" href="story.html">Story</a>
+    <a class="book" style="--c:#fffdf6;--t:#161a3a" href="students.html">Tools</a>
+  </nav>
 
-    <!-- Prevention scripts -->
-    <script>
-        // Disable right-click context menu
-        document.addEventListener('contextmenu', function(e) {
-            e.preventDefault();
-        });
+  <section id="infoModal" class="card">
+    <button class="close" aria-label="Close" onclick="document.getElementById('infoModal').style.display='none'">&times;</button>
+    <h2>About Turbozt</h2>
+    <p>This website is a self-made initiative by Turbozt, a private company founded by a single individual without external support or funding. The aim of my company is to build a healthy community of the new generation. Thank you for visiting this site.</p>
+  </section>
 
-        // Disable F12 and Ctrl+Shift+I (Developer Tools)
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key === 'I')) {
-                e.preventDefault();
-            }
-        });
+  <footer>
+    <p>To know more about this website visit this <a href="info.html">link</a></p>
+    <p>*initiated @2024*</p>
+  </footer>
+</div>
 
-        // Fade-in effect on page load
-        window.onload = () => {
-            document.body.classList.add('loaded');
-        };
-    </script>
-    <!-- Modal for Info -->
-    <div id="infoModal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="document.getElementById('infoModal').style.display='none'">&times;</span>
-            <p>This website is a self-made initiative by Turbozt, a private company founded by a single individual without external support or funding.
-                the aim of my company to build healthy community of new generation.Thank you for visiting this site.
-            </p>
-        </div>
-    </div>
-    <script>
-    // Close modal when clicking outside of it
-        window.onclick = function(event) {
-            var modal = document.getElementById('infoModal');
-            if (event.target == modal) {
-                modal.style.display = "none";
-            }
-        }</script>
-            to know more about this website visit this <a href="info.html">link</a>
-    <p align="center"> *initiated @2024*</p>
+<script>
+// Disable right-click context menu
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+// Disable F12 and Ctrl+Shift+I (Developer Tools)
+document.addEventListener('keydown', e => {
+  if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key.toUpperCase() === 'I')) e.preventDefault();
+});
+
+// Page load marker
+window.onload = () => document.body.classList.add('loaded');
+</script>
 </body>
 </html>
