@@ -1,285 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Turbozt - Entertainment</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            opacity: 0;
-            transition: opacity 0.5s ease-in-out;
-            background: linear-gradient(135deg, rgba(255, 165, 0, 0.8), rgba(255, 255, 0, 0.8)); /* Yellow-orange gradient */
-            height: 100vh; /* Full viewport height */
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        body.loaded {
-            opacity: 1;
-        }
-
-        header {
-            text-align: center;
-            padding: 20px;
-            position: relative;
-            z-index: 1;
-        }
-
-        h2.subheading {
-            font-size: 24px;
-            color: #333;
-            margin: 10px 0;
-        }
-
-        img.logo {
-            width: 100px;
-            height: auto;
-            max-width: 100%;
-        }
-
-        /* Tab Styles */
-        .tabs {
-            display: flex;
-            justify-content: center;
-            margin: 20px 0;
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            flex-wrap: wrap;
-        }
-
-        .tab {
-            background-color: gray;
-            color: white;
-            padding: 10px 20px;
-            font-size: 18px;
-            cursor: pointer;
-            border-radius: 10px;
-            transition: background-color 0.3s ease;
-            margin: 5px;
-            flex: 1;
-            text-align: center;
-        }
-
-        .tab:hover {
-            background-color: #555;
-        }
-
-       
-
-        .content {
-            display: flex;
-            justify-content: space-around;
-            flex-wrap: wrap;
-            max-width: 1200px;
-            width: 100%;
-            margin: 20px 0;
-            z-index: 1;
-        }
-
-        .comic {
-            background-color: white;
-            border: 1px solid #ccc;
-            border-radius: 10px;
-            width: 45%; /* Adjust the width as needed */
-            margin: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            overflow: hidden;
-            text-align: center;
-        }
-
-        .comic img {
-            width: 100%;
-            height: auto;
-        }
-
-        .comic-title {
-            font-size: 18px;
-            margin: 10px 0;
-        }
-
-        .read-more {
-            background-color: blue;
-            color: white;
-            padding: 10px;
-            text-decoration: none;
-            border-radius: 5px;
-            display: inline-block;
-            transition: background-color 0.3s ease;
-            margin-bottom: 10px;
-        }
-
-        .read-more:hover {
-            background-color: #555;
-        }
-
-        /* Update Notice Section */
-        .update-notice {
-            background-color: #f9f9f9;
-            padding: 20px;
-            width: 100%;
-            text-align: center;
-            font-size: 18px;
-            margin-top: 20px;
-            border-top: 2px solid #ccc;
-        }
-
-        /* Responsive Design */
-        @media screen and (max-width: 768px) {
-            .tabs {
-                flex-direction: row;
-                flex-wrap: wrap;
-            }
-
-            .tab {
-                flex-basis: calc(33.33% - 10px);
-                margin: 5px;
-                font-size: 14px; /* Reduce font size on mobile */
-                padding: 10px;
-            }
-
-        /* Info Popup */
-        .info-link {
-            cursor: pointer;
-            color: orange;
-            text-align: center;
-            margin-top: 20px;
-        }
-            .comic {
-                width: 90%; /* Full width on smaller screens */
-            }
-        }
-        /* Modal Styles */
-        .modal {
-            display: none; 
-            position: fixed; 
-            z-index: 1000; 
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto; 
-            background-color: rgb(0,0,0); 
-            background-color: rgba(0,0,0,0.4); 
-            padding-top: 60px;
-        }
-
-        .modal-content {
-            background-color: #fefefe;
-            margin: 5% auto; 
-            padding: 20px;
-            border: 1px solid #888;
-            width: 80%; 
-            max-width: 400px; 
-            text-align: center;
-            border-radius: 10px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turbozt - Entertainment</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--sun:#ffb900;--ink:#161a3a;--paper:#fffdf6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--sun);color:var(--ink);font-family:"Bricolage Grotesque",Arial,sans-serif;line-height:1.5;text-align:center}
+.wrap{width:min(960px,100% - 32px);margin:auto;padding:20px 0}
+.logo{width:100px;height:auto}
+h1{margin:8px 0;font-size:2.2rem;font-weight:800}
+.home,.play{display:inline-block;text-decoration:none;font-weight:800;border-radius:10px;border:3px solid var(--ink)}
+.home{background:var(--ink);color:#fff;padding:8px 36px;margin:12px 0}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:20px;margin:16px 0}
+.game{display:flex;flex-direction:column;background:var(--paper);border:3px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:0 8px 0 var(--ink)}
+.game img{width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:3px solid var(--ink)}
+.game h2{margin:12px 12px 4px;font-size:1.3rem}
+.game p{margin:0 12px 16px;flex:1}
+.play{margin:0 16px 16px;padding:12px;background:var(--c);color:#fff}
+.play:hover{filter:brightness(1.15)}
+a:focus-visible,button:focus-visible{outline:4px solid var(--paper);outline-offset:3px}
+.notice{background:var(--paper);border-radius:12px;padding:4px 16px;margin:28px 0}
+.vc{background:none;border:0;font:inherit;font-weight:800;color:var(--ink);text-decoration:underline;cursor:pointer}
+footer a{color:var(--ink);font-weight:800}
+.modal{display:none;position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.5);padding:20vh 16px}
+.modal div{position:relative;max-width:400px;margin:auto;background:var(--paper);border-radius:14px;padding:40px 24px 16px}
+.close{position:absolute;top:6px;right:10px;background:none;border:0;font-size:28px;cursor:pointer}
+</style>
 </head>
 <body>
-    <header>
-        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEik29lltXnP4am5Tr5uIl1UnAtHBsISN_GJeRlUlj2ftxutDdyKZ51mxIGnCYNJ-8zZcIwwVVuXKrHo0jwafvIatRxCGgpOqCGbFPoUhyphenhyphen97wf2Gml3igjQJIe-3BLKw9aFz0do4YogwFpcRKtDfZAvelt7v0E0TqMHIQ2aK3sZwwQReurA/s1600/1000175651.png" alt="Turbozt Logo" class="logo">
-        <h2 class="subheading">Games Section</h2>
-    </header>
+<div class="wrap">
+  <header>
+    <img class="logo" alt="Turbozt Logo" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEik29lltXnP4am5Tr5uIl1UnAtHBsISN_GJeRlUlj2ftxutDdyKZ51mxIGnCYNJ-8zZcIwwVVuXKrHo0jwafvIatRxCGgpOqCGbFPoUhyphenhyphen97wf2Gml3igjQJIe-3BLKw9aFz0do4YogwFpcRKtDfZAvelt7v0E0TqMHIQ2aK3sZwwQReurA/s1600/1000175651.png">
+    <h1>Games Section</h1>
+    <a class="home" href="index.html">Home</a>
+  </header>
 
-    <!-- Tabs (Toolbar) -->
-    <div class="tabs">
-        <div class="tab" onclick="window.location.href='index.html'">Home</div>
-       
-    </div>
+  <main class="games">
+    <article class="game">
+      <img alt="Plane Flight Challenge" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjhxPDdyInU341_aZPfxMG3YmjHZgdAKZG-yYKG_4bfuoju3yKz-vBNyT-FiCq_Pac8aUJzsWAks5Zs6PMuLCA2dXTrHKLn2eAKepa1ugf85DSw14-H0OuWLMwnd3a56mdI-rPLmEqwQqpmVAtbEH4I6Cb_WNnnu9kdXWSu5CFaw1WHXzM/s1600/1000345776.webp">
+      <h2>Plane Flight Challenge</h2>
+      <p>type: brain memory booster</p>
+      <a class="play" style="--c:#d62f45" href="pfc.html">Play Now</a>
+    </article>
+    <article class="game">
+      <img alt="Rubik's Cube Solving Tutorial" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgXOLCzFxZZSp_QHhVME9tBZVYNqaOXawpIzVgGO4_awZSTjAY0W5dj1mTKxFfvI_lmoR-EIDYj4lHTzDkOSrzXCcON7sP-oi9aKj5_Qeci2yMjj4vtPpBRn6QA9zzHZmPi5TX-PPebrM9x8GaQYfTr8_ml1hZG-vtJu3PZDmsFGhHg0Gk/s1600/1000290715.jpg">
+      <h2>Rubik's Cube Challenge</h2>
+      <p>type: brain puzzle | beginner tutorial</p>
+      <a class="play" style="--c:#2547c9" href="rubikscube.html">Learn Now</a>
+    </article>
+    <article class="game">
+      <img alt="City Rider Open World Game" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh0FgtwAvB1BBBOt6tfELzTHF1c1udbKLI52Y3I1mFcCSYo-vxv9lOP_aD9sSHvs05AQu3iWAdWx9ojGC-ah63LTXd2MbMd97geMzpYWZvKG4gwscsqwRVvxF2LHiAO9kmkaazklNXLky5mrlKrFXhREhJAOYQ-JzS5jcgsXbRd47PLIVc/s1600/1000291403.png">
+      <h2>City Rider – Open World</h2>
+      <p>Type: Open World | Multiplayer | Driving Adventure</p>
+      <a class="play" style="--c:#0c7a5b" href="https://mrp.turbozt.in">Play Now</a>
+    </article>
+  </main>
 
-    <div class="content">
-        <div class="comic">
-            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjhxPDdyInU341_aZPfxMG3YmjHZgdAKZG-yYKG_4bfuoju3yKz-vBNyT-FiCq_Pac8aUJzsWAks5Zs6PMuLCA2dXTrHKLn2eAKepa1ugf85DSw14-H0OuWLMwnd3a56mdI-rPLmEqwQqpmVAtbEH4I6Cb_WNnnu9kdXWSu5CFaw1WHXzM/s1600/1000345776.webp" alt="Comic 1">
-            <h3>Plane Flight Challenge</h3>
-            <div class="comic-title">type:brain memory booster</div>
-            <a href="pfc.html" class="read-more">Play Now</a>
-        </div>
-        
-       
-    </div>
-<div class="content">
-    <div class="comic">
-        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgXOLCzFxZZSp_QHhVME9tBZVYNqaOXawpIzVgGO4_awZSTjAY0W5dj1mTKxFfvI_lmoR-EIDYj4lHTzDkOSrzXCcON7sP-oi9aKj5_Qeci2yMjj4vtPpBRn6QA9zzHZmPi5TX-PPebrM9x8GaQYfTr8_ml1hZG-vtJu3PZDmsFGhHg0Gk/s1600/1000290715.jpg"
-             alt="Rubik's Cube Solving Tutorial">
+  <div class="notice"><p>Stay tuned for updates! New features and content coming soon.</p></div>
+  <a class="home" href="index.html">Home</a>
 
-        <h3>Rubik's Cube Challenge</h3>
-
-        <div class="comic-title">
-            type: brain puzzle | beginner tutorial
-        </div>
-
-        <a href="rubikscube.html" class="read-more">
-            Learn Now
-        </a>
-    </div>
-</div>
-    <!-- Update Notice Section -->
-    <div class="update-notice">
-        <p>Stay tuned for updates! New features and content coming soon.</p>
-    </div>
-<div class="tabs">
-    <div class="tab" onclick="window.location.href='index.html'">Home</div>
+  <footer>
+    <p><button class="vc" onclick="document.getElementById('infoModal').style.display='block'">*VC established site*</button></p>
+    <p>to know more about this website visit this <a href="info.html">link</a></p>
+    <p>*initiated @2024*</p>
+  </footer>
 </div>
 
-<div class="content">
-    <div class="comic">
-        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh0FgtwAvB1BBBOt6tfELzTHF1c1udbKLI52Y3I1mFcCSYo-vxv9lOP_aD9sSHvs05AQu3iWAdWx9ojGC-ah63LTXd2MbMd97geMzpYWZvKG4gwscsqwRVvxF2LHiAO9kmkaazklNXLky5mrlKrFXhREhJAOYQ-JzS5jcgsXbRd47PLIVc/s1600/1000291403.png" alt="City Rider Open World Game">
-
-        <h3>City Rider – Open World</h3>
-
-        <div class="comic-title">
-            Type: Open World | Multiplayer | Driving Adventure
-        </div>
-
-        <a href="mrp.turbozt.in" class="read-more">Play Now</a>
-    </div>
+<div id="infoModal" class="modal">
+  <div>
+    <button class="close" aria-label="Close" onclick="document.getElementById('infoModal').style.display='none'">&times;</button>
+    <p>Verified content only. Visit website info about VC rules. Thank You!</p>
+  </div>
 </div>
-    <!-- Prevention scripts -->
-    <script>
-        // Disable right-click context menu
-        document.addEventListener('contextmenu', function(e) {
-            e.preventDefault();
-        });
 
-        // Disable F12 and inspect element
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key === 'I')) {
-                e.preventDefault();
-            }
-        });
-
-        // Page load effect
-        window.addEventListener('load', function() {
-            document.body.classList.add('loaded');
-        });
-    </script>
-    
-    <!-- Info Link -->
-    <div class="info-link" onclick="document.getElementById('infoModal').style.display='block'">
-        <span style="color:orange;"> *VC established site*</span>
-    </div>
-
-    <!-- Modal for Info -->
-    <div id="infoModal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="document.getElementById('infoModal').style.display='none'">&times;</span>
-            <p>verified content only.visit website info about VC rules .Thank You!
-            </p>
-        </div>
-    </div>
-    <script>
-    // Close modal when clicking outside of it
-        window.onclick = function(event) {
-            var modal = document.getElementById('infoModal');
-            if (event.target == modal) {
-                modal.style.display = "none";
-            }
-        }</script>
-    to know more about this website visit this <a href="info.html">link</a>
-    *initiated @2024*
+<script>
+// Disable right-click context menu
+document.addEventListener('contextmenu', e => e.preventDefault());
+// Disable F12 and inspect element
+document.addEventListener('keydown', e => {
+  if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key.toUpperCase() === 'I')) e.preventDefault();
+});
+// Close modal when clicking outside of it
+window.onclick = e => { if (e.target.id === 'infoModal') e.target.style.display = 'none'; };
+</script>
 </body>
 </html>
