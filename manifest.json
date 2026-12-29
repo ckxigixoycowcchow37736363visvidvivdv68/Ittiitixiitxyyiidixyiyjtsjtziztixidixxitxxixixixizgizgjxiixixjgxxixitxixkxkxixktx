@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "City Rider - Open World",
+  "short_name": "City Rider",
+  "description": "Explore the city, drive freely and play with friends in City Rider, an open world driving adventure.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#161a3a",
+  "theme_color": "#161a3a",
+  "categories": ["games"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
